@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- playfish.xml: Playfish for Unraid (https://playfish.org). Copyright (c) 2026 Michael Mattsson <michael@playfish.org>. All rights reserved. -->
+<Container version="2">
+  <Name>playfish</Name>
+  <Repository>ghcr.io/playfish-org/playfish-server:latest</Repository>
+  <Registry>https://github.com/playfish-org/playfish/pkgs/container/playfish-server</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/playfish-org/playfish/issues</Support>
+  <Project>https://github.com/playfish-org/playfish</Project>
+  <Overview>Playfish plays your movies, series, music, audiobooks and live TV in the browser, as an installed app, and on Android TV and Apple TV. It plays a library of its own (point it at your media), or the library Blofish gathers. It converts video on an Intel or AMD GPU when one is given to it (set GPU to /dev/dri), and on the CPU otherwise.[br][br]To use it with Blofish, put both on the same Docker network (see Blofish's notes) and enter Blofish's address at setup.</Overview>
+  <Category>MediaServer:Video MediaServer:Music MediaApp:Video</Category>
+  <WebUI>http://[IP]:[PORT:7980]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/playfish.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/icons/playfish.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires/>
+  <Config Name="Web UI" Target="7980" Default="7980" Mode="tcp" Description="Playfish's web app and API (the TV apps connect here)" Type="Port" Display="always" Required="true" Mask="false">7980</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/playfish" Mode="rw" Description="Playfish's database, settings, preview sheets and recordings" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/playfish</Config>
+  <Config Name="Media" Target="/data" Default="/mnt/user/media" Mode="ro" Description="Your media share, read-only. With Blofish: the same share Blofish uses (it's at /data in both)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="GPU" Target="" Default="" Mode="" Description="Optional: /dev/dri to convert video on an Intel or AMD GPU (Quick Sync, VAAPI). Leave empty without one" Type="Device" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Network shares" Target="/shares" Default="" Mode="ro,slave" Description="Optional, with Blofish: the folder blofish-mount mounts network shares in (its Network shares path)" Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Blofish address" Target="PLAYFISH_BLOFISH_URL" Default="" Mode="" Description="Optional: suggested at setup, e.g. http://blofish:7979 when both are on the same Docker network" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

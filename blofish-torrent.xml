@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- blofish-torrent.xml: Blofish's torrent client for Unraid (https://playfish.org). Copyright (c) 2026 Michael Mattsson <michael@playfish.org>. All rights reserved. -->
+<Container version="2">
+  <Name>blofish-torrent</Name>
+  <Repository>ghcr.io/playfish-org/blofish-torrent:latest</Repository>
+  <Registry>https://github.com/playfish-org/blofish/pkgs/container/blofish-torrent</Registry>
+  <Network>fish</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/playfish-org/blofish/issues</Support>
+  <Project>https://github.com/playfish-org/blofish</Project>
+  <Overview>Blofish's torrent client. Its API (9091) stays on the fish network, where only Blofish uses it; it makes its own API key, which Blofish reads from its Config folder. Install it before Blofish.</Overview>
+  <Category>Downloaders:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/blofish-torrent.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/icons/blofish.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>The Docker network fish (see Blofish's Requires):[br]docker network create fish</Requires>
+  <Config Name="Torrent TCP" Target="6881" Default="6881" Mode="tcp" Description="Incoming peer connections" Type="Port" Display="always" Required="true" Mask="false">6881</Config>
+  <Config Name="Torrent UDP" Target="6881" Default="6881" Mode="udp" Description="Incoming peer connections and DHT" Type="Port" Display="always" Required="true" Mask="false">6881</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/blofish-torrent" Mode="rw" Description="Torrent state and the API key it makes (Blofish reads it from here)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/blofish-torrent</Config>
+  <Config Name="Media" Target="/data" Default="/mnt/user/media" Mode="rw" Description="The same media share as Blofish (downloads go to /data/torrents)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="Network shares" Target="/shares" Default="" Mode="rw,slave" Description="Optional, with blofish-mount: the folder it mounts network shares in" Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="API key" Target="BLOFISH_TORRENT_API_KEY" Default="" Mode="" Description="Only to choose the key yourself (otherwise it makes one)" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+</Container>
