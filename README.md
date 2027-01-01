@@ -1,19 +1,12 @@
-# Playfish and Blofish for Unraid
+# Playfish for Unraid
 
-Unraid templates for [Playfish](https://github.com/playfish-org/playfish) (plays your library in the browser and on TVs) and [Blofish](https://github.com/playfish-org/blofish) (finds, downloads and organises it). The images are on GitHub's registry: `ghcr.io/playfish-org/…`.
-
-| Template | What it is |
-|---|---|
-| `playfish.xml` | Playfish. Works on its own, or with Blofish |
-| `blofish.xml` | Blofish |
-| `blofish-torrent.xml` | Blofish's torrent client (needed by Blofish) |
-| `blofish-mount.xml` | Optional: mounts NFS/SMB shares from other machines |
+The Unraid template for [Playfish](https://github.com/playfish-org/playfish): it plays your movies, series, music, audiobooks and live TV in the browser and on TVs, and can find and download new titles too. Everything runs in one container. The image is on GitHub's registry: `ghcr.io/playfish-org/playfish-server`.
 
 ## Install
 
-Once the templates are in Community Applications, search Apps for Playfish or Blofish.
+Once the template is in Community Applications, search Apps for Playfish.
 
-Until then, copy a template to the flash drive and add it:
+Until then, copy the template to the flash drive and add it:
 
 ```sh
 cd /boot/config/plugins/dockerMan/templates-user
@@ -22,15 +15,17 @@ wget -O my-playfish.xml https://raw.githubusercontent.com/playfish-org/unraid-te
 
 Then Docker, Add Container, and pick `playfish` under Template.
 
-### Blofish
+Open Playfish's Web UI. Setup asks whether Playfish should also find and download new titles, then for your media folders and the first admin account.
 
-Blofish's containers talk to each other by name, so they go on one Docker network:
+### Downloading
 
-1. In Unraid's terminal: `docker network create fish`
-2. Settings, Docker (with Docker stopped): set "Preserve user defined networks" to Yes, so the network is kept after a reboot.
-3. Install `blofish-torrent`, then `blofish` (and `blofish-mount` if you use network shares), each on the `fish` network.
+- **Media** must be read-write, and the downloads (`/data/torrents`) on the same share as the library, so imports can hardlink.
+- Forward the **Torrent** port (6881, TCP and UDP) on your router for faster downloads.
+- For indexers behind Cloudflare, install FlareSolverr from Apps and enter its address (`http://<server>:8191`) under Download settings → General.
 
-To use Playfish with Blofish, put Playfish on the `fish` network too and enter `http://blofish:7979` at Playfish's setup.
+### Media on other machines
+
+Mount the shares on Unraid (for example with the Unassigned Devices plugin, under `/mnt/remotes`), then point Playfish's Media at them, or add another path for them.
 
 ### GPU
 

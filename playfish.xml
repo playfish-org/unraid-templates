@@ -10,8 +10,8 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/playfish-org/playfish/issues</Support>
   <Project>https://github.com/playfish-org/playfish</Project>
-  <Overview>Playfish plays your movies, series, music, audiobooks and live TV in the browser, as an installed app, and on Android TV and Apple TV. It plays a library of its own (point it at your media), or the library Blofish gathers. It converts video on an Intel or AMD GPU when one is given to it (set GPU to /dev/dri), and on the CPU otherwise.[br][br]To use it with Blofish, put both on the same Docker network (see Blofish's notes) and enter Blofish's address at setup.</Overview>
-  <Category>MediaServer:Video MediaServer:Music MediaApp:Video</Category>
+  <Overview>Playfish plays your movies, series, music, audiobooks and live TV in the browser, as an installed app, and on Android TV and Apple TV.[br][br]It can also find and download new titles: people browse what's trending and ask for titles, and Playfish searches indexers, downloads them with its own torrent client and files them in your folders. Setup asks whether you want that; everything runs in this one container.[br][br]It converts video on an Intel or AMD GPU when one is given to it (set GPU to /dev/dri), and on the CPU otherwise.</Overview>
+  <Category>MediaServer:Video MediaServer:Music MediaApp:Video Downloaders:</Category>
   <WebUI>http://[IP]:[PORT:7980]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/playfish.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/playfish-org/unraid-templates/main/icons/playfish.png</Icon>
@@ -20,9 +20,10 @@
   <CPUset/>
   <Requires/>
   <Config Name="Web UI" Target="7980" Default="7980" Mode="tcp" Description="Playfish's web app and API (the TV apps connect here)" Type="Port" Display="always" Required="true" Mask="false">7980</Config>
-  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/playfish" Mode="rw" Description="Playfish's database, settings, preview sheets and recordings" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/playfish</Config>
-  <Config Name="Media" Target="/data" Default="/mnt/user/media" Mode="ro" Description="Your media share, read-only. With Blofish: the same share Blofish uses (it's at /data in both)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="Torrent TCP" Target="6881" Default="6881" Mode="tcp" Description="Only with downloading: peers connect here (forward it on your router for faster downloads). Keep the same number on both sides, and set Torrent port to it" Type="Port" Display="always" Required="false" Mask="false">6881</Config>
+  <Config Name="Torrent UDP" Target="6881" Default="6881" Mode="udp" Description="Only with downloading: peers and DHT" Type="Port" Display="always" Required="false" Mask="false">6881</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/playfish" Mode="rw" Description="Playfish's database, settings, previews and recordings, and downloading's (in downloads/)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/playfish</Config>
+  <Config Name="Media" Target="/data" Default="/mnt/user/media" Mode="rw" Description="Your media: a share here, or shares from other machines mounted on this server (e.g. with Unassigned Devices). With downloading, downloads go to /data/torrents: keep them on the same share as the library so imports can hardlink. (Only playing: read-only is fine)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
   <Config Name="GPU" Target="" Default="" Mode="" Description="Optional: /dev/dri to convert video on an Intel or AMD GPU (Quick Sync, VAAPI). Leave empty without one" Type="Device" Display="always" Required="false" Mask="false"></Config>
-  <Config Name="Network shares" Target="/shares" Default="" Mode="ro,slave" Description="Optional, with Blofish: the folder blofish-mount mounts network shares in (its Network shares path)" Type="Path" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Blofish address" Target="PLAYFISH_BLOFISH_URL" Default="" Mode="" Description="Optional: suggested at setup, e.g. http://blofish:7979 when both are on the same Docker network" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Torrent port" Target="PLAYFISH_TORRENT_PORT" Default="6881" Mode="" Description="The port the torrent client tells peers: the same as Torrent TCP and UDP" Type="Variable" Display="advanced" Required="false" Mask="false">6881</Config>
 </Container>
